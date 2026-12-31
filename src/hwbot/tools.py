@@ -211,7 +211,7 @@ class ChromePdf:
         work = Path(tempfile.mkdtemp(prefix="pdf-", dir=self.scratch_root))
         try:
             src, out = work / "report.html", work / "report.pdf"
-            csp = "<meta http-equiv="Content-Security-Policy" content="script-src 'none';">"
+            csp = '<meta http-equiv="Content-Security-Policy" content="script-src \'none\';">'
             if "<head>" in html:
                 safe_html = html.replace("<head>", "<head>" + csp, 1)
             else:
