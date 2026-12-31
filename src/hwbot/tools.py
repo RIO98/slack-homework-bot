@@ -211,13 +211,17 @@ class ChromePdf:
         work = Path(tempfile.mkdtemp(prefix="pdf-", dir=self.scratch_root))
         try:
             src, out = work / "report.html", work / "report.pdf"
-            src.write_text(html, encoding="utf-8")
+            csp = "<meta http-equiv="Content-Security-Policy" content="script-src 'none';">"
+            if "<head>" in html:
+                safe_html = html.replace("<head>", "<head>" + csp, 1)
+            else:
+                safe_html = csp + html
+            src.write_text(safe_html, encoding="utf-8")
             cmd = [
                 self.binary,
                 "--headless=new",
                 "--disable-gpu",
                 "--disable-dev-shm-usage",  # Docker's /dev/shm is only 64 MB; use /tmp instead
-                "--blink-settings=scriptEnabled=false",
                 "--disable-extensions",
                 "--no-first-run",
                 # Never touch the OS keychain / password store (macOS would pop up an access prompt).

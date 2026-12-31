@@ -238,7 +238,7 @@ class TestChrome:
         chrome, _ = self.fake(tmp_path, body, no_sandbox=True)
         chrome.render("x")
         args = argfile.read_text()
-        assert "--blink-settings=scriptEnabled=false" in args and "--no-sandbox" in args and "MAP * ~NOTFOUND" in args
+        assert "--no-sandbox" in args and "MAP * ~NOTFOUND" in args
         assert "--use-mock-keychain" in args and "--password-store=basic" in args  # no keychain prompts
         assert f"HOME={tmp_path / 'scratch'}" in args and "pdf-" in args  # private, per-render home
         chrome2, _ = self.fake(tmp_path, body, no_sandbox=False)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import zipfile
+import zlib
 from pathlib import Path
 
 from lxml import etree
@@ -81,7 +82,7 @@ def check_zip(path: Path) -> frozenset[str]:
             return frozenset(info.filename for info in infos)
     except zipfile.BadZipFile as exc:
         raise InvalidFile("The file is corrupted or is not a valid Office file.") from exc
-    except (OSError, EOFError, NotImplementedError, RuntimeError) as exc:
+    except (OSError, EOFError, NotImplementedError, RuntimeError, zlib.error) as exc:
         # encrypted members, unsupported compression, truncated reads ...
         raise InvalidFile("The file cannot be read (it may be encrypted or corrupted).") from exc
 
